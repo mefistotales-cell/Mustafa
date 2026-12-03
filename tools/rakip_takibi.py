@@ -4,7 +4,7 @@ Kullanım: python3 -m tools.rakip_takibi @kanal1 @kanal2 [--adet 50] [--esik 2] 
 """
 import argparse
 
-from . import yt
+from . import hafiza, yt
 
 
 def outliers(videos, threshold=2.0):
@@ -48,6 +48,7 @@ def main():
     p.add_argument("--esik", type=float, default=2.0)
     p.add_argument("--shorts-haric", action="store_true", help="60 saniye ve altındaki videoları sayma")
     p.add_argument("--cikti")
+    p.add_argument("--hafiza", action="store_true", help="raporu Supermemory ortak hafızasına da kaydet")
     args = p.parse_args()
     channels = []
     for ref in args.kanallar:
@@ -56,7 +57,10 @@ def main():
         if args.shorts_haric:
             videos = [v for v in videos if v["seconds"] > 60]
         channels.append((ch, videos))
-    yt.emit(report(channels, args.esik), args.cikti)
+    text = report(channels, args.esik)
+    yt.emit(text, args.cikti)
+    if args.hafiza:
+        hafiza.save(text, tur="rapor", kaynak="rakip_takibi")
 
 
 if __name__ == "__main__":

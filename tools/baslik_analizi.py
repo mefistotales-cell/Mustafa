@@ -7,7 +7,7 @@ import argparse
 import re
 from collections import Counter
 
-from . import yt
+from . import hafiza, yt
 
 STOP = set("""ve ile bir bu şu o da de mi mı mu mü için gibi en çok daha ne nasıl neden ama veya ya
 ki her hiç ben sen biz siz var yok olan olarak the a an of to in for and is on how what why with""".split())
@@ -63,11 +63,15 @@ def main():
     p.add_argument("--bolge", default="TR")
     p.add_argument("--dil", default="tr")
     p.add_argument("--cikti")
+    p.add_argument("--hafiza", action="store_true", help="raporu Supermemory ortak hafızasına da kaydet")
     args = p.parse_args()
     data = yt.api_get("search", part="id", q=args.sorgu, type="video", order="viewCount",
                       maxResults=min(args.adet, 50), regionCode=args.bolge, relevanceLanguage=args.dil)
     ids = [it["id"]["videoId"] for it in data.get("items", [])]
-    yt.emit(report(args.sorgu, yt.video_details(ids)), args.cikti)
+    text = report(args.sorgu, yt.video_details(ids))
+    yt.emit(text, args.cikti)
+    if args.hafiza:
+        hafiza.save(text, tur="rapor", kaynak="baslik_analizi")
 
 
 if __name__ == "__main__":

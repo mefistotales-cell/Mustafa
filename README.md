@@ -37,7 +37,7 @@ KANAL KİMLİĞİ
 
 ## Analiz araçları
 
-`tools/` klasöründe YouTube Data API ile çalışan üç komut satırı aracı var. Yalnızca Python 3.9+ gerekir; ek paket kurulmaz. Çıktılar Markdown rapordur ve promptlara doğrudan yapıştırılabilir.
+`tools/` klasöründe YouTube Data API ile çalışan üç komut satırı aracı var (raporu ortak hafızaya da yazmak için `--hafiza`; bkz. [Ortak hafıza](#ortak-hafıza-claude-chatgpt-ve-grok-aynı-yerde-buluşur)). Yalnızca Python 3.9+ gerekir; ek paket kurulmaz. Çıktılar Markdown rapordur ve promptlara doğrudan yapıştırılabilir.
 
 | Komut | Ne yapar |
 |---|---|
@@ -53,6 +53,51 @@ Ortak seçenekler: `--cikti rapor.md` (dosyaya yaz), `--shorts-haric` (60 saniye
 - Claude bulut ortamında: ortam ayarlarında ağ gizli anahtarı olarak `youtube.googleapis.com` adresi ve `X-Goog-Api-Key` başlığıyla kaydedin; değişken gerekmez.
 
 Testler: `python3 -m unittest discover -s tests`
+
+## Ortak hafıza: Claude, ChatGPT ve Grok aynı yerde buluşur
+
+[Supermemory](https://github.com/supermemoryai/supermemory) tek bir ortak hafıza alanı tutar. Kanal kimliği, analiz raporları ve asistanların yanıtları buraya yazılır. Hangi asistana sorarsanız sorun, diğerlerinin öğrendiklerini de görür.
+
+```text
+ YouTube araçları ──┐                 ┌── Claude  (API)
+ kanal kimliği  ────┼──► Supermemory ◄┼── ChatGPT (API)
+ notlarınız     ────┘   "youtube-kanal" └── Grok    (API)
+```
+
+### Kurulum
+
+| Değişken | Nereden |
+|---|---|
+| `SUPERMEMORY_API_KEY` | console.supermemory.ai veya kendi sunucunuz (`npx supermemory local`) |
+| `ANTHROPIC_API_KEY` | platform.claude.com (Claude) |
+| `OPENAI_API_KEY` | platform.openai.com (ChatGPT) |
+| `XAI_API_KEY` | console.x.ai (Grok) |
+
+İsteğe bağlı: `SUPERMEMORY_NAMESPACE` (varsayılan `youtube-kanal`), `SUPERMEMORY_BASE_URL` (kendi sunucunuz için `http://localhost:6767`), `CLAUDE_MODEL`, `OPENAI_MODEL`, `GROK_MODEL`. Kullanmadığınız asistanın anahtarı gerekmez.
+
+Claude bulut ortamında anahtarları değişken yerine ağ gizli anahtarı olarak kaydedin. Kaydedilecek adresler: `api.supermemory.ai`, `api.anthropic.com` (`x-api-key` başlığı), `api.openai.com` ve `api.x.ai`.
+
+### Kullanım
+
+```bash
+# 1. Kanal kimliğini bir kez kaydet (README başındaki blok, doldurulmuş hâliyle)
+python3 -m tools.hafiza kaydet kimlik.md --tur kimlik
+
+# 2. Analiz raporlarını hafızaya da yaz
+python3 -m tools.rakip_takibi @kanal1 @kanal2 --hafiza
+
+# 3. Üç asistana birden sor; yanıtlar hafızaya geri yazılır
+python3 -m tools.sor "Rakip raporuna göre bu hafta hangi videoyu çekmeliyim?"
+python3 -m tools.sor "Bu başlıkları puanla" --ai grok chatgpt --dosya basliklar.md
+
+# Hafızaya bak
+python3 -m tools.hafiza profil
+python3 -m tools.hafiza ara "hangi başlıklar iyi gitti?"
+```
+
+### Sohbet uygulamalarından bağlanmak (isteğe bağlı)
+
+Supermemory'nin MCP sunucusu `https://mcp.supermemory.ai/mcp` adresinde. Claude Code için: `claude mcp add --transport http supermemory https://mcp.supermemory.ai/mcp`. Claude Desktop, ChatGPT ve diğer uygulamalarda "bağlayıcı / MCP sunucusu ekle" menüsünden aynı adres girilir. Bu menülerin yeri ve hangi planlarda olduğu uygulamaya göre değişir. MCP üzerinden kaydedilenlerin, bu araçların kullandığı `youtube-kanal` alanına düşüp düşmediğini Supermemory panelinden kontrol edin.
 
 ## Önerilen iş akışı (her video için)
 

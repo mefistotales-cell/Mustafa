@@ -6,7 +6,7 @@ import argparse
 from collections import defaultdict
 from zoneinfo import ZoneInfo
 
-from . import yt
+from . import hafiza, yt
 
 DAYS = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 SLOTS = [(0, "00-06"), (6, "06-12"), (12, "12-18"), (18, "18-24")]
@@ -52,12 +52,16 @@ def main():
     p.add_argument("--saat-dilimi", default="Europe/Istanbul")
     p.add_argument("--shorts-haric", action="store_true")
     p.add_argument("--cikti")
+    p.add_argument("--hafiza", action="store_true", help="raporu Supermemory ortak hafızasına da kaydet")
     args = p.parse_args()
     ch = yt.resolve_channel(args.kanal)
     videos = yt.channel_videos(ch, args.adet)
     if args.shorts_haric:
         videos = [v for v in videos if v["seconds"] > 60]
-    yt.emit(report(ch["snippet"]["title"], videos, args.saat_dilimi), args.cikti)
+    text = report(ch["snippet"]["title"], videos, args.saat_dilimi)
+    yt.emit(text, args.cikti)
+    if args.hafiza:
+        hafiza.save(text, tur="rapor", kaynak="yayin_zamani")
 
 
 if __name__ == "__main__":
