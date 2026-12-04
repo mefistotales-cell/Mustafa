@@ -69,6 +69,8 @@ Testler: `python3 -m unittest discover -s tests`
 | `copywriting` | Başlık, sayfa ve kanal açıklaması metni |
 | `social` | Sosyal medya planı ve gönderi metni |
 | `remotion-best-practices` | Remotion ile video ve animasyon |
+| `gercekci-gorsel` | Fotoğraf gibi görünen haber ve küçük resim görseli için prompt |
+| `gpt-image-2-style-library` | Afiş, infografik, logo gibi görseller için şablon ve 546 örnek |
 
 Son dördü dış kaynaklıdır (`coreyhaines31/marketingskills`, MIT; `remotion-dev/skills`). Kanal bağlamını `.claude/product-marketing.md` dosyasından okurlar.
 

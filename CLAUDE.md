@@ -26,7 +26,8 @@ Bu repo, Mustafa Saygı'nın Çukurova Defteri YouTube kanalı (@cukurovadefteri
 | Site SEO denetimi (cukurovadefteri.com, saygitarim.com, konkordatotakip.org) | `seo-audit`; yalnızca tarama ve rapor, düzeltme önerileri onaya gider |
 | Başlık, sayfa metni, kanal açıklaması | `copywriting`, ardından `insanca` |
 | Sosyal medya planı, Reels ve Shorts metni | `social`, ardından `insanca` ve `instagram-reels-aciklama` |
-| Gerçekçi görsel (haber görseli, küçük resim arka planı) | `prompts/11-gercekci-gorsel.md`; haberde "Temsili görsel" etiketi, gerçek kişi ve marka yok, ücretli üretim onayla |
+| Gerçekçi görsel (haber görseli, küçük resim arka planı) | `gercekci-gorsel` becerisi ve `prompts/11-gercekci-gorsel.md`; haberde "Temsili görsel" etiketi, gerçek kişi ve marka yok, ücretli üretim onayla |
+| Afiş, küçük resim yazısı, infografik, logo görseli | `gpt-image-2-style-library` (546 örnek vaka, `scripts/vaka.py` ile aranır) |
 | Remotion ile video, haftalık fiyat Shorts'u | `remotion-best-practices` |
 | Daha önce reddedilen araç veya teklif | `zeyno/kurallar.md` "Reddedilen veya bekleyen teklifler"; aynı şeyi yeniden önerme |
 
@@ -34,6 +35,8 @@ Beceriler `.claude/skills/` altındadır ve Skill aracıyla adlarıyla çağrıl
 
 - `seo-audit`, `copywriting`, `social`: `coreyhaines31/marketingskills` (commit 68882ca, MIT). Bağlam için `.claude/product-marketing.md` dosyasını okurlar.
 - `remotion-best-practices`: `remotion-dev/skills` (commit 10b5cd0). Bu beceri diğer Remotion becerilerini de kapsar.
+- `gpt-image-2-style-library`: `freestylefly/awesome-gpt-image-2` (commit 0999cbf, MIT). Örnek görsel ve kurulum betikleri alınmadı.
+- `gercekci-gorsel`: Kendi becerimiz. Yöntemi ve `references/` dosyaları `olegspiridonovdev-spec/photoreal-image-skill` (commit 69b61b7, MIT) kaynağından. Görsel üreten `generate.sh` betiği ücretli API kullandığı için alınmadı.
 
 Dış beceriler İngilizce pazarlama dili için yazıldı. Türkçe çıktı her zaman `insanca` ve otomatik tamamlama kontrolünden geçer. Bu beceriler bir aracı ücretli kullanmayı önerirse (Firecrawl gibi) önce Mustafa'ya sorulur.
 
