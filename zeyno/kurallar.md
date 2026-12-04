@@ -60,6 +60,12 @@ Mustafa'nın attığı X bağlantısı "bu bana yarar mı bak" anlamına gelir. 
 - evrensel video becerisi (universal-video-skills, MIT, ücretsiz) ileri bir video işi için teklif edildi.
 - Narenciye başlığı için pazartesi GSC bakışı teklif edildi.
 
+## Kurulan beceriler (4 Aralık 2026)
+
+- Mustafa'nın paylaştığı "26 beceri" X gönderisinden şunlar onayıyla Mustafa reposuna kuruldu: `seo-audit`, `copywriting`, `social` (coreyhaines31/marketingskills, MIT) ve `remotion-best-practices` (remotion-dev/skills).
+- Kurulmayanlar: Superpowers geliştirme becerileri, Canvas, Algorithmic Art, Theme Factory, CRO ve Emails. DOCX, PPTX, XLSX, PDF ve Skill Creator zaten ortamda yerleşik.
+- Remotion becerisinin asıl yeri `cukurova-defteri-youtube` reposu. Oraya da kurulması bekliyor.
+
 ## Bu repo
 
 - `zeyno` özel kalır, herkese açık yapılmaz.

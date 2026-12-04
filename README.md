@@ -64,6 +64,12 @@ Testler: `python3 -m unittest discover -s tests`
 | `insanca` | Her Türkçe başlık, açıklama, senaryo ve yanıtta |
 | `instagram-reels-aciklama` | Reels veya Instagram açıklaması yayından önce |
 | `sayfa-yayin-kontrolu` | cukurovadefteri.com'a yeni sayfa veya yazı girmeden önce |
+| `seo-audit` | Sitelerde teknik ve sayfa içi SEO taraması (yalnızca rapor) |
+| `copywriting` | Başlık, sayfa ve kanal açıklaması metni |
+| `social` | Sosyal medya planı ve gönderi metni |
+| `remotion-best-practices` | Remotion ile video ve animasyon |
+
+Son dördü dış kaynaklıdır (`coreyhaines31/marketingskills`, MIT; `remotion-dev/skills`). Kanal bağlamını `.claude/product-marketing.md` dosyasından okurlar.
 
 ```bash
 python3 zeyno/skills/insanca/scripts/olcum.py metin.txt

@@ -23,9 +23,18 @@ Bu repo, Mustafa Saygı'nın Çukurova Defteri YouTube kanalı (@cukurovadefteri
 | cukurovadefteri.com için yeni sayfa veya yazı | `sayfa-yayin-kontrolu` becerisi (8 madde) ve `zeyno/kurallar.md` "Site değişiklik disiplini" |
 | Site, Cloudflare, Search Console işleri | `zeyno/kurallar.md`; siteye Mustafa'nın sözü olmadan bir şey yüklenmez, yalnızca tarama ve kontrol |
 | Kişi ve kurum (Ayşegül, MZA Kuru Buket Atölyesi vb.) | `zeyno/kisiler-kurumlar/` |
+| Site SEO denetimi (cukurovadefteri.com, saygitarim.com, konkordatotakip.org) | `seo-audit`; yalnızca tarama ve rapor, düzeltme önerileri onaya gider |
+| Başlık, sayfa metni, kanal açıklaması | `copywriting`, ardından `insanca` |
+| Sosyal medya planı, Reels ve Shorts metni | `social`, ardından `insanca` ve `instagram-reels-aciklama` |
+| Remotion ile video, haftalık fiyat Shorts'u | `remotion-best-practices` |
 | Daha önce reddedilen araç veya teklif | `zeyno/kurallar.md` "Reddedilen veya bekleyen teklifler"; aynı şeyi yeniden önerme |
 
-Beceriler `.claude/skills/` altında `zeyno/skills/` klasörüne bağlıdır, yani Skill aracıyla adlarıyla çağrılabilir.
+Beceriler `.claude/skills/` altındadır ve Skill aracıyla adlarıyla çağrılır. `insanca`, `instagram-reels-aciklama` ve `sayfa-yayin-kontrolu` `zeyno/skills/` klasörüne bağlantıdır. Dış kaynaklı olanlar (4 Aralık 2026, Mustafa'nın onayıyla kuruldu):
+
+- `seo-audit`, `copywriting`, `social`: `coreyhaines31/marketingskills` (commit 68882ca, MIT). Bağlam için `.claude/product-marketing.md` dosyasını okurlar.
+- `remotion-best-practices`: `remotion-dev/skills` (commit 10b5cd0). Bu beceri diğer Remotion becerilerini de kapsar.
+
+Dış beceriler İngilizce pazarlama dili için yazıldı. Türkçe çıktı her zaman `insanca` ve otomatik tamamlama kontrolünden geçer. Bu beceriler bir aracı ücretli kullanmayı önerirse (Firecrawl gibi) önce Mustafa'ya sorulur.
 
 ## Arşivi güncellemek
 
