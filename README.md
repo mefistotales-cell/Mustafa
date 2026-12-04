@@ -4,7 +4,7 @@ YouTube kanalının izlenmesini artırmak için hazır promptlar. Her prompt bir
 
 ## Nasıl kullanılır
 
-1. Aşağıdaki **Kanal Kimliği** bloğunu bir kez doldurun.
+1. Aşağıdaki **Kanal Kimliği** bloğunu bir kez doldurun. Çukurova Defteri için doldurulmuş hali [00 Kanal kimliği](prompts/00-kanal-kimligi.md) dosyasında.
 2. Kullanacağınız promptun başına bu bloğu yapıştırın.
 3. Prompt içindeki `[KÖŞELİ PARANTEZ]` alanlarını kendi bilginizle değiştirin.
 
@@ -24,6 +24,7 @@ KANAL KİMLİĞİ
 
 | Dosya | Ne işe yarar |
 |---|---|
+| [00 Kanal kimliği](prompts/00-kanal-kimligi.md) | Çukurova Defteri için doldurulmuş kimlik bloğu, seriler, kanal kuralları |
 | [01 Kanal stratejisi](prompts/01-kanal-stratejisi.md) | Niş, konumlandırma, içerik sütunları, 90 günlük plan |
 | [02 Video fikirleri](prompts/02-video-fikirleri.md) | Talep gören konu bulma, seri ve trend fikirleri |
 | [03 Başlıklar](prompts/03-basliklar.md) | Tıklanma oranını artıran başlık üretimi ve testi |
@@ -54,13 +55,28 @@ Ortak seçenekler: `--cikti rapor.md` (dosyaya yaz), `--shorts-haric` (60 saniye
 
 Testler: `python3 -m unittest discover -s tests`
 
+## Zeyno arşivi ve beceriler
+
+`zeyno/` klasörü Zeynep'in bellek arşividir: kanal ve site kayıtları, onay kuralları, kişiler ve üç beceri. Beceriler `.claude/skills/` altına bağlı olduğu için Claude Code oturumunda adlarıyla çağrılır; `CLAUDE.md` hangisinin ne zaman kullanılacağını söyler.
+
+| Beceri | Ne zaman |
+|---|---|
+| `insanca` | Her Türkçe başlık, açıklama, senaryo ve yanıtta |
+| `instagram-reels-aciklama` | Reels veya Instagram açıklaması yayından önce |
+| `sayfa-yayin-kontrolu` | cukurovadefteri.com'a yeni sayfa veya yazı girmeden önce |
+
+```bash
+python3 zeyno/skills/insanca/scripts/olcum.py metin.txt
+python3 zeyno/skills/instagram-reels-aciklama/ig_aciklama_kontrol.py aciklama.txt
+```
+
 ## Önerilen iş akışı (her video için)
 
 1. **Fikir:** 02'den konu seçin.
 2. **Paket:** 03 ve 04 ile başlık + küçük resmi senaryodan *önce* belirleyin.
-3. **Senaryo:** 05 ile kancayı ve akışı yazın.
+3. **Senaryo:** 05 ile kancayı ve akışı yazın. Metni `insanca` ile geçirin.
 4. **Yayın:** 06 ile açıklama, etiket ve bölümleri hazırlayın.
-5. **Dağıtım:** 07 ve 10 ile Shorts ve diğer platform içeriklerini çıkarın.
+5. **Dağıtım:** 07 ve 10 ile Shorts ve diğer platform içeriklerini çıkarın. Instagram açıklamasını `instagram-reels-aciklama` ile denetleyin; paylaşım onayla yapılır.
 6. **Öğrenme:** 48 saat ve 7 gün sonra 08 ile veriyi yorumlayın.
 
 ## Not

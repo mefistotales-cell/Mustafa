@@ -13,9 +13,9 @@ metnini skill klasöründeki `ig_aciklama_kontrol.py` denetleyicisine ver. Canl�
 kendiliğinden düzenlemez.
 
 ```bash
-python3 /home/box/agent-data/workflows/instagram-reels-aciklama/ig_aciklama_kontrol.py aciklama.txt
-python3 /home/box/agent-data/workflows/instagram-reels-aciklama/ig_aciklama_kontrol.py aciklama.txt --kesit 125
-python3 /home/box/agent-data/workflows/instagram-reels-aciklama/ig_aciklama_kontrol.py -    # standart girdi
+python3 zeyno/skills/instagram-reels-aciklama/ig_aciklama_kontrol.py aciklama.txt
+python3 zeyno/skills/instagram-reels-aciklama/ig_aciklama_kontrol.py aciklama.txt --kesit 125
+python3 zeyno/skills/instagram-reels-aciklama/ig_aciklama_kontrol.py -    # standart girdi
 ```
 
 Betik, açıklamayı akışın kestiği yerden basar: yaklaşık ilk 125 karakter
@@ -122,7 +122,7 @@ karakterli etiketleri de tavanın içinde tutar.
 
 1. İş A mı B mi, söyle.
 2. Taslağı yaz. Olgu ekleme.
-3. `python3 /home/box/agent-data/workflows/instagram-reels-aciklama/ig_aciklama_kontrol.py taslak.txt` çalıştır.
+3. `python3 zeyno/skills/instagram-reels-aciklama/ig_aciklama_kontrol.py taslak.txt` çalıştır.
 4. Her FAIL'i düzelt. Her WARN için açık karar ver.
 5. Yapıştırılmaya hazır bloğu ve kısa fişi ver. Hiçbir şeyi yayımlama;
    kullanıcı (veya ayrı bir yayımlama adımı) yapıştırır.
