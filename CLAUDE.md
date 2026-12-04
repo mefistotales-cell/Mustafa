@@ -26,6 +26,7 @@ Bu repo, Mustafa Saygı'nın Çukurova Defteri YouTube kanalı (@cukurovadefteri
 | Site SEO denetimi (cukurovadefteri.com, saygitarim.com, konkordatotakip.org) | `seo-audit`; yalnızca tarama ve rapor, düzeltme önerileri onaya gider |
 | Başlık, sayfa metni, kanal açıklaması | `copywriting`, ardından `insanca` |
 | Sosyal medya planı, Reels ve Shorts metni | `social`, ardından `insanca` ve `instagram-reels-aciklama` |
+| Gerçekçi görsel (haber görseli, küçük resim arka planı) | `prompts/11-gercekci-gorsel.md`; haberde "Temsili görsel" etiketi, gerçek kişi ve marka yok, ücretli üretim onayla |
 | Remotion ile video, haftalık fiyat Shorts'u | `remotion-best-practices` |
 | Daha önce reddedilen araç veya teklif | `zeyno/kurallar.md` "Reddedilen veya bekleyen teklifler"; aynı şeyi yeniden önerme |
 
