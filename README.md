@@ -35,8 +35,8 @@ KANAL KİMLİĞİ
 | [08 Analiz](prompts/08-analiz-ve-iyilestirme.md) | YouTube Studio verisini yorumlama, video otopsisi |
 | [09 Topluluk](prompts/09-topluluk-ve-etkilesim.md) | Yorum, topluluk gönderisi, abone çağrısı |
 | [10 Tanıtım](prompts/10-yeniden-kullanim-ve-tanitim.md) | Diğer platformlarda dağıtım, iş birliği |
-| [12 saygitarim.com görselleri](prompts/12-saygitarim-gorselleri.md) | MZA Kuru Buket Atölyesi için 6 gerçekçi görsel promptu |
 | [11 Gerçekçi görsel](prompts/11-gercekci-gorsel.md) | Fotoğraf gibi görünen haber ve küçük resim görselleri, kanala uyarlanmış 5 hazır prompt |
+| [12 saygitarim.com görselleri](prompts/12-saygitarim-gorselleri.md) | MZA Kuru Buket Atölyesi için 6 gerçekçi görsel promptu |
 
 ## Analiz araçları
 
